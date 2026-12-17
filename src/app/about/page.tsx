@@ -53,8 +53,8 @@ export default function AboutPage() {
           <p className="eyebrow">Our values</p>
           <h2 className="h2 mt-3">What guides us</h2>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {values.map((v) => (
-              <li key={v.name} className="rounded-2xl bg-white p-6">
+            {values.map((v, i) => (
+              <li key={v.name} className="reveal rounded-2xl bg-white p-6" style={{ "--i": i % 3 } as React.CSSProperties}>
                 <h3 className="font-serif text-xl text-green-900">
                   {v.name}
                   {v.gloss && <span className="ml-2 text-sm font-sans text-gold-600">{v.gloss}</span>}

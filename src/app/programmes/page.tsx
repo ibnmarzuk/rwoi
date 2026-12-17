@@ -19,7 +19,7 @@ export default function ProgrammesPage() {
       <div className="container-x divide-y divide-green-900/10">
         {programmes.map((p, i) => (
           <section key={p.slug} id={p.slug} className="scroll-mt-24 grid gap-8 py-16 md:grid-cols-[1fr_1.4fr]">
-            <div>
+            <div className="reveal">
               <div className="mb-6 h-28 w-28">{programmeArt[p.slug]()}</div>
               <p className="eyebrow">Programme {String.fromCharCode(65 + i)}</p>
               <h2 className="h2 mt-3">{p.title}</h2>
@@ -28,7 +28,7 @@ export default function ProgrammesPage() {
                 Support this programme
               </Link>
             </div>
-            <div>
+            <div className="reveal" style={{ "--i": 1 } as React.CSSProperties}>
               <h3 className="font-semibold text-green-950">How we help</h3>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                 {p.activities.map((a) => (

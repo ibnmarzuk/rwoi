@@ -57,7 +57,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-green-900/10 xl:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="anim-menu border-t border-green-900/10 xl:hidden">
           <ul className="container-x flex flex-col py-3">
             {[...nav, { href: "/get-help", label: "Get Help / Refer" }].map((item) => (
               <li key={item.href}>

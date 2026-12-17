@@ -10,7 +10,7 @@ export function Pattern({ id, color = GOLD[500], opacity = 0.14 }: { id: string;
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full"
+      className="anim-drift pointer-events-none absolute -top-14 -left-14 h-[calc(100%+56px)] w-[calc(100%+56px)]"
       style={{ maskImage: "linear-gradient(to bottom, black, transparent 90%)" }}
     >
       <defs>
@@ -28,9 +28,16 @@ export function Pattern({ id, color = GOLD[500], opacity = 0.14 }: { id: string;
   );
 }
 
-function Sparkle({ x, y, r = 6, fill = "#fff" }: { x: number; y: number; r?: number; fill?: string }) {
+function Sparkle({ x, y, r = 6, fill = "#fff", d }: { x: number; y: number; r?: number; fill?: string; d?: number }) {
   const k = r * 0.25;
-  return <path d={`M${x} ${y - r}Q${x + k} ${y - k} ${x + r} ${y}Q${x + k} ${y + k} ${x} ${y + r}Q${x - k} ${y + k} ${x - r} ${y}Q${x - k} ${y - k} ${x} ${y - r}Z`} fill={fill} />;
+  return (
+    <path
+      d={`M${x} ${y - r}Q${x + k} ${y - k} ${x + r} ${y}Q${x + k} ${y + k} ${x} ${y + r}Q${x - k} ${y + k} ${x - r} ${y}Q${x - k} ${y - k} ${x} ${y - r}Z`}
+      fill={fill}
+      className={d === undefined ? undefined : "anim-twinkle"}
+      style={d === undefined ? undefined : ({ "--d": d } as React.CSSProperties)}
+    />
+  );
 }
 
 // Home hero: cupped hands holding a home beneath a mihrab-shaped night sky.
@@ -44,29 +51,33 @@ export function HeroArt({ className = "" }: { className?: string }) {
       {/* Crescent */}
       <circle cx="255" cy="150" r="24" fill={GOLD[500]} />
       <circle cx="266" cy="142" r="21" fill={G[700]} />
-      <Sparkle x={140} y={140} r={7} />
-      <Sparkle x={170} y={110} r={4} fill={GOLD[100]} />
-      <Sparkle x={275} y={210} r={5} />
-      <Sparkle x={125} y={200} r={4} fill={GOLD[100]} />
-      {/* Lantern */}
-      <path d="M200 80V112" stroke={GOLD[500]} strokeWidth="2" />
-      <path d="M190 112h20l-4 8h-12Z" fill={GOLD[500]} />
-      <rect x="186" y="120" width="28" height="36" rx="6" fill={GOLD[500]} />
-      <rect x="193" y="126" width="14" height="24" rx="4" fill={GOLD[100]} />
-      <path d="M190 156h20l-10 12Z" fill={GOLD[500]} />
-      {/* Glow under lantern */}
-      <circle cx="200" cy="140" r="42" fill={GOLD[100]} opacity="0.08" />
-      {/* Home */}
-      <path d="M142 262L200 214L258 262Z" fill="#fff" />
-      <rect x="152" y="258" width="96" height="70" fill="#fff" />
-      <path d="M200 236c-5-4-11-8-11-13a5.5 5.5 0 0 1 11-2.5a5.5 5.5 0 0 1 11 2.5c0 5-6 9-11 13Z" fill={GOLD[500]} />
-      <rect x="187" y="290" width="26" height="38" rx="13" fill={GOLD[500]} />
-      <rect x="161" y="274" width="18" height="18" rx="3" fill={GOLD[100]} />
-      <rect x="221" y="274" width="18" height="18" rx="3" fill={GOLD[100]} />
-      {/* Cupped hands */}
-      <path d="M80 300c10 20 30 55 120 58c90-3 110-38 120-58c4-8 16-6 14 4c-8 40-50 76-134 76S74 344 66 304c-2-10 10-12 14-4Z" fill={GOLD[500]} />
-      <path d="M118 340c20 14 46 20 82 20s62-6 82-20" fill="none" stroke={GOLD[600]} strokeWidth="2" strokeLinecap="round" opacity="0.6" />
-      <path d="M200 358v20" stroke={GOLD[600]} strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+      <Sparkle x={140} y={140} r={7} d={0} />
+      <Sparkle x={170} y={110} r={4} fill={GOLD[100]} d={1} />
+      <Sparkle x={275} y={210} r={5} d={2} />
+      <Sparkle x={125} y={200} r={4} fill={GOLD[100]} d={3} />
+      {/* Lantern, swaying from the top of the arch */}
+      <g className="anim-sway">
+        <path d="M200 80V112" stroke={GOLD[500]} strokeWidth="2" />
+        <path d="M190 112h20l-4 8h-12Z" fill={GOLD[500]} />
+        <rect x="186" y="120" width="28" height="36" rx="6" fill={GOLD[500]} />
+        <rect x="193" y="126" width="14" height="24" rx="4" fill={GOLD[100]} />
+        <path d="M190 156h20l-10 12Z" fill={GOLD[500]} />
+        {/* Glow under lantern */}
+        <circle cx="200" cy="140" r="42" fill={GOLD[100]} opacity="0.08" className="anim-glow" />
+      </g>
+      {/* Home held in cupped hands, gently floating */}
+      <g className="anim-float">
+        <path d="M142 262L200 214L258 262Z" fill="#fff" />
+        <rect x="152" y="258" width="96" height="70" fill="#fff" />
+        <path d="M200 236c-5-4-11-8-11-13a5.5 5.5 0 0 1 11-2.5a5.5 5.5 0 0 1 11 2.5c0 5-6 9-11 13Z" fill={GOLD[500]} />
+        <rect x="187" y="290" width="26" height="38" rx="13" fill={GOLD[500]} />
+        <rect x="161" y="274" width="18" height="18" rx="3" fill={GOLD[100]} />
+        <rect x="221" y="274" width="18" height="18" rx="3" fill={GOLD[100]} />
+        {/* Cupped hands */}
+        <path d="M80 300c10 20 30 55 120 58c90-3 110-38 120-58c4-8 16-6 14 4c-8 40-50 76-134 76S74 344 66 304c-2-10 10-12 14-4Z" fill={GOLD[500]} />
+        <path d="M118 340c20 14 46 20 82 20s62-6 82-20" fill="none" stroke={GOLD[600]} strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+        <path d="M200 358v20" stroke={GOLD[600]} strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+      </g>
     </svg>
   );
 }
