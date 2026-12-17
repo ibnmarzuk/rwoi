@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, type ReactNode } from "react";
-import { submitForm, type FormKind } from "@/app/actions";
+import { submitForm, type FormKind } from "@/lib/actions";
 
 export function Form({ kind, children, submitLabel = "Send" }: { kind: FormKind; children: ReactNode; submitLabel?: string }) {
   const [state, action, pending] = useActionState(submitForm.bind(null, kind), null);

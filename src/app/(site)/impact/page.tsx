@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { impactFigures, reports } from "@/lib/content";
+import { getImpactFigures, getReports } from "@/lib/cms";
 import { PageHero, Pending, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -7,7 +7,9 @@ export const metadata: Metadata = {
   description: "Verified ROWI project updates, beneficiary figures and donation and expenditure summaries.",
 };
 
-export default function ImpactPage() {
+export default async function ImpactPage() {
+  const [impactFigures, reports] = await Promise.all([getImpactFigures(), getReports()]);
+
   return (
     <>
       <PageHero eyebrow="Impact & Reports" title="Transparency is part of our Amanah.">

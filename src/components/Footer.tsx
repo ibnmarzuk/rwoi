@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { getSettings } from "@/lib/cms";
 import { nav, policyLinks, site } from "@/lib/site";
 
-export function Footer() {
-  const { contact } = site;
+export async function Footer() {
+  const contact = await getSettings();
   return (
     <footer className="bg-green-950 text-white/80">
       <div className="container-x grid gap-10 py-14 md:grid-cols-4">
@@ -11,7 +12,7 @@ export function Footer() {
           <Logo light />
           <p className="mt-4 max-w-sm text-sm">{site.tagline}</p>
           <p className="mt-4 max-w-sm text-xs text-white/60">
-            {site.registration ?? "ROWI is in its founding and pilot-development stage. Registration details will be published once confirmed."}
+            {contact.registration ?? "ROWI is in its founding and pilot-development stage. Registration details will be published once confirmed."}
           </p>
         </div>
 

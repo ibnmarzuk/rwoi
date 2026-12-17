@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { startDonation } from "@/app/actions";
+import { startDonation } from "@/lib/actions";
 import { funds, suggestedAmounts, type FundId } from "@/lib/content";
 
 export function DonateForm({ defaultFund }: { defaultFund: FundId }) {

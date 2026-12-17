@@ -1,6 +1,6 @@
-// Website content drawn from the ROWI Organisation & Website Build Brief.
-// News, reports and impact figures are intentionally empty: the brief forbids
-// placeholder facts. Add entries here only once they are verified and approved.
+// Fixed website content drawn from the ROWI Organisation & Website Build Brief.
+// News, reports, impact figures and contact details are edited in the
+// Keystatic content editor (/keystatic) and read via src/lib/cms.ts.
 
 export const vision =
   "To build a compassionate society where orphans and vulnerable widows have access to basic necessities, education, opportunities and the support needed to live with dignity.";
@@ -111,25 +111,20 @@ export const funds: { id: FundId; name: string; use: string }[] = [
 // Optional suggested amounts (NGN). Any amount is welcome.
 export const suggestedAmounts = [2000, 5000, 10000, 25000];
 
-export type NewsPost = { slug: string; title: string; date: string; summary: string; body: string[] };
-export const news: NewsPost[] = [];
-
-export type Report = { title: string; period: string; file: string };
-export const reports: Report[] = [];
-
-export type ImpactFigure = { label: string; value: string };
-export const impactFigures: ImpactFigure[] = [];
-
+// Arabic text should be reviewed by ROWI's Islamic Adviser before launch.
 export const inspiration = [
   {
+    arabic: "وَيَسْأَلُونَكَ عَنِ الْيَتَامَىٰ ۖ قُلْ إِصْلَاحٌ لَّهُمْ خَيْرٌ",
     text: "They ask you concerning orphans. Say: Improving their condition is best.",
     source: "Qur'an, Surah Al-Baqarah 2:220",
   },
   {
+    arabic: "أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا",
     text: "I and the one who sponsors an orphan will be in Paradise like this.",
     source: "Sahih al-Bukhari",
   },
   {
+    arabic: "السَّاعِي عَلَى الْأَرْمَلَةِ وَالْمِسْكِينِ كَالْمُجَاهِدِ فِي سَبِيلِ اللَّهِ",
     text: "The one who strives to help the widow and the poor is like the one who strives in the cause of Allah.",
     source: "Sahih al-Bukhari and Sahih Muslim",
   },

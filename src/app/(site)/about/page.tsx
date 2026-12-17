@@ -3,6 +3,7 @@ import Link from "next/link";
 import { mission, values, vision } from "@/lib/content";
 import { site } from "@/lib/site";
 import { PageHero, Pending, Section } from "@/components/ui";
+import { Inspiration } from "@/components/Inspiration";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -65,6 +66,8 @@ export default function AboutPage() {
           </ul>
         </div>
       </section>
+
+      <Inspiration id="about-inspiration-pattern" />
 
       <Section>
         <div className="grid gap-12 md:grid-cols-2">

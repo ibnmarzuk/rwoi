@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { impactFigures, inspiration, mission, news, programmes } from "@/lib/content";
+import { mission, programmes } from "@/lib/content";
+import { formatDate, getImpactFigures, getNews } from "@/lib/cms";
 import { site } from "@/lib/site";
 import { Pending, Section } from "@/components/ui";
+import { Inspiration } from "@/components/Inspiration";
 import { HeroArt, Pattern, programmeArt, stepIcons } from "@/components/Illustrations";
 
 const steps = [
@@ -11,7 +13,9 @@ const steps = [
   { icon: "report", title: "We report back", text: "We publish summaries of donations and spending by programme." },
 ] as const;
 
-export default function Home() {
+export default async function Home() {
+  const [impactFigures, news] = await Promise.all([getImpactFigures(), getNews()]);
+
   return (
     <>
       <section className="relative overflow-hidden bg-green-900 text-white">
@@ -121,16 +125,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <section className="bg-green-950 text-white">
-        <div className="container-x grid gap-8 py-16 md:grid-cols-3">
-          {inspiration.slice(0, 2).map((q) => (
-            <figure key={q.source} className={`reveal ${q.source.startsWith("Qur") ? "md:col-span-2" : ""}`}>
-              <blockquote className="font-serif text-2xl leading-snug text-white/95">“{q.text}”</blockquote>
-              <figcaption className="mt-3 text-sm text-gold-500">— {q.source}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+      <Inspiration id="home-inspiration-pattern" />
 
       <Section>
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -147,7 +142,7 @@ export default function Home() {
             <ul className="grid gap-5 md:grid-cols-3">
               {news.slice(0, 3).map((n) => (
                 <li key={n.slug} className="rounded-2xl border border-green-900/10 p-6">
-                  <time className="text-xs text-muted">{n.date}</time>
+                  <time dateTime={n.date} className="text-xs text-muted">{formatDate(n.date)}</time>
                   <h3 className="mt-2 font-serif text-xl text-green-900">
                     <Link href={`/news#${n.slug}`}>{n.title}</Link>
                   </h3>

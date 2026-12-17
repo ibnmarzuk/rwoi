@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Field, Form } from "@/components/Form";
 import { PageHero, Pending, Section } from "@/components/ui";
-import { site } from "@/lib/site";
+import { getSettings } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description: "Get in touch with Rahmah Orphans & Widows Initiative (ROWI).",
 };
 
-export default function ContactPage() {
-  const { contact } = site;
+export default async function ContactPage() {
+  const contact = await getSettings();
   const hasDetails = contact.email || contact.phone || contact.whatsapp || contact.social.length;
 
   return (
