@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { programmes } from "@/lib/content";
 import { PageHero } from "@/components/ui";
+import { programmeArt } from "@/components/Illustrations";
 
 export const metadata: Metadata = {
   title: "Our Programmes",
@@ -19,6 +20,7 @@ export default function ProgrammesPage() {
         {programmes.map((p, i) => (
           <section key={p.slug} id={p.slug} className="scroll-mt-24 grid gap-8 py-16 md:grid-cols-[1fr_1.4fr]">
             <div>
+              <div className="mb-6 h-28 w-28">{programmeArt[p.slug]()}</div>
               <p className="eyebrow">Programme {String.fromCharCode(65 + i)}</p>
               <h2 className="h2 mt-3">{p.title}</h2>
               <p className="mt-4 text-muted">{p.purpose}</p>

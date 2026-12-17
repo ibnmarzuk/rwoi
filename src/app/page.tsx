@@ -2,39 +2,42 @@ import Link from "next/link";
 import { impactFigures, inspiration, mission, news, programmes } from "@/lib/content";
 import { site } from "@/lib/site";
 import { Pending, Section } from "@/components/ui";
+import { HeroArt, Pattern, programmeArt, stepIcons } from "@/components/Illustrations";
+
+const steps = [
+  { icon: "give", title: "You give", text: "Choose a fund. Restricted gifts are used only for their stated purpose." },
+  { icon: "verify", title: "We verify need", text: "Referrals are assessed fairly and confidentially, often with trusted community referees." },
+  { icon: "deliver", title: "Support is delivered", text: "Significant payments need two authorised approvals, and every distribution is recorded." },
+  { icon: "report", title: "We report back", text: "We publish summaries of donations and spending by programme." },
+] as const;
 
 export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden bg-green-900 text-white">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 20% 20%, #c9a24a 0 2px, transparent 3px), radial-gradient(circle at 70% 60%, #fff 0 1px, transparent 2px)",
-            backgroundSize: "48px 48px, 32px 32px",
-          }}
-        />
-        <div className="container-x relative py-20 sm:py-28">
-          <p className="eyebrow text-gold-500">Rahmah Orphans &amp; Widows Initiative</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-[1.1] sm:text-6xl">{site.tagline}</h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/80">
-            ROWI is a charitable initiative committed to supporting orphans and vulnerable widows through education,
-            essential assistance, food support and opportunities for sustainable livelihoods. We work to ensure that
-            every contribution is handled with care, accountability and respect for the dignity of those we serve.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/donate" className="btn-primary">
-              Donate Now
-            </Link>
-            <Link href="/programmes" className="btn-outline text-white">
-              Our Programmes
-            </Link>
-            <Link href="/get-help" className="btn-outline text-white">
-              Request Assistance
-            </Link>
+        <Pattern id="home-hero-pattern" />
+        <div className="container-x relative grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-[1.25fr_1fr]">
+          <div>
+            <p className="eyebrow text-gold-500">Rahmah Orphans &amp; Widows Initiative</p>
+            <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-[1.1] sm:text-6xl">{site.tagline}</h1>
+            <p className="mt-6 max-w-2xl text-lg text-white/80">
+              ROWI is a charitable initiative committed to supporting orphans and vulnerable widows through education,
+              essential assistance, food support and opportunities for sustainable livelihoods. We work to ensure that
+              every contribution is handled with care, accountability and respect for the dignity of those we serve.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/donate" className="btn-primary">
+                Donate Now
+              </Link>
+              <Link href="/programmes" className="btn-outline text-white">
+                Our Programmes
+              </Link>
+              <Link href="/get-help" className="btn-outline text-white">
+                Request Assistance
+              </Link>
+            </div>
           </div>
+          <HeroArt className="mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-md" />
         </div>
       </section>
 
@@ -51,6 +54,27 @@ export default function Home() {
         </div>
       </Section>
 
+      <Section className="pt-0 sm:pt-0">
+        <p className="eyebrow">Accountability</p>
+        <h2 className="h2 mt-3">How your gift works</h2>
+        <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, i) => (
+            <li key={step.title} className="relative">
+              <div className="flex items-center gap-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-800 text-gold-500">
+                  {stepIcons[step.icon]}
+                </span>
+                <span className="font-serif text-3xl text-gold-500" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <h3 className="mt-4 font-semibold text-green-950">{step.title}</h3>
+              <p className="mt-1 text-sm text-muted">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
       <section className="bg-green-50">
         <div className="container-x py-16 sm:py-20">
           <p className="eyebrow">What we do</p>
@@ -62,6 +86,7 @@ export default function Home() {
                 href={`/programmes#${p.slug}`}
                 className="group rounded-2xl border border-green-900/10 bg-white p-6 transition hover:border-gold-500 hover:shadow-md"
               >
+                <div className="mb-5 h-24 w-24 transition-transform group-hover:-translate-y-1">{programmeArt[p.slug]()}</div>
                 <h3 className="font-serif text-xl text-green-900">{p.title}</h3>
                 <p className="mt-2 text-sm text-muted">{p.short}</p>
                 <span className="mt-4 inline-block text-sm font-semibold text-green-700 group-hover:underline">

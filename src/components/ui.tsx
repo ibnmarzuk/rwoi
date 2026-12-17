@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
+import { Pattern } from "./Illustrations";
 
 export function PageHero({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
   return (
-    <section className="bg-green-900 text-white">
-      <div className="container-x py-16 sm:py-20">
+    <section className="relative overflow-hidden bg-green-900 text-white">
+      <Pattern id="page-hero-pattern" />
+      <div className="container-x relative py-16 sm:py-20">
         {eyebrow && <p className="eyebrow text-gold-500">{eyebrow}</p>}
         <h1 className="mt-3 max-w-3xl font-serif text-4xl leading-tight sm:text-5xl">{title}</h1>
         {children && <div className="mt-5 max-w-2xl text-lg text-white/80">{children}</div>}

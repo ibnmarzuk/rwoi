@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { Section } from "@/components/ui";
+import { Pattern } from "@/components/Illustrations";
 import { policyLinks } from "@/lib/site";
 
 // DRAFT policy text based on the ROWI brief. These must be reviewed by the
@@ -128,8 +129,9 @@ type Params = PageProps<"/policies/[slug]">["params"];
 export default function PolicyPage({ params }: PageProps<"/policies/[slug]">) {
   return (
     <>
-      <section className="bg-green-900 text-white">
-        <div className="container-x py-16 sm:py-20">
+      <section className="relative overflow-hidden bg-green-900 text-white">
+        <Pattern id="policy-hero-pattern" />
+        <div className="container-x relative py-16 sm:py-20">
           <p className="eyebrow text-gold-500">Policies</p>
           <Suspense fallback={<div className="mt-3 h-12 max-w-md rounded bg-white/10 sm:h-15" />}>
             <PolicyTitle params={params} />
